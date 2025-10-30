@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{6fbb2f90-0b3d-4c24-932e-133019003c20}</ProjectGuid>
+    <RootNamespace>ztopmpdll</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;ZTOPMPDLL_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\business\wf;$(ProjectDir)..\business\bt;$(ProjectDir)..\include;$(ProjectDir)..\os_sal;$(ProjectDir)..\hif;$(ProjectDir)..\core;$(ProjectDir)..\dev;$(ProjectDir)..\dev\zt9612;$(ProjectDir)..\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;ZTOPMPDLL_EXPORTS;_WINDOWS;_USRDLL;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(SolutionDir)include\x32;$(SolutionDir)os_sal;$(SolutionDir)hif;$(SolutionDir)core;$(SolutionDir)dev;$(SolutionDir)dev\zt9612;$(SolutionDir)</AdditionalIncludeDirectories>
+      <CallingConvention>Cdecl</CallingConvention>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalDependencies>libusb-1.0.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)include\x32;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;ZTOPMPDLL_EXPORTS;_WINDOWS;_USRDLL;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(SolutionDir)include\x64;$(SolutionDir)business\wf;$(SolutionDir)business\bt;$(SolutionDir)include;$(SolutionDir)os_sal;$(SolutionDir)hif;$(SolutionDir)core;$(SolutionDir)dev;$(SolutionDir)dev\zt9612;$(SolutionDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalDependencies>$(SolutionDir)include\x64\libusb-1.0.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;ZTOPMPDLL_EXPORTS;_WINDOWS;_USRDLL;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(SolutionDir)custom\products;$(SolutionDir)custom;$(SolutionDir)include\x64;$(SolutionDir)os_sal;$(SolutionDir)hif;$(SolutionDir)core;$(SolutionDir)misc;$(SolutionDir)dev;$(SolutionDir)dev\zt9611;$(SolutionDir)dev\zt9612;$(SolutionDir)business\bt;$(SolutionDir)business\wf;$(SolutionDir)utils;$(SolutionDir)</AdditionalIncludeDirectories>
+      <LanguageStandard>Default</LanguageStandard>
+      <LanguageStandard_C>Default</LanguageStandard_C>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalDependencies>libusb-1.0.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)include\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\business\bt\zt_bt_base_ops.h" />
+    <ClInclude Include="..\business\bt\zt_bt_hci_def.h" />
+    <ClInclude Include="..\core\zt_core_dbg.h" />
+    <ClInclude Include="..\core\zt_core_msg.h" />
+    <ClInclude Include="..\custom\products\custom_zt9612_default.h" />
+    <ClInclude Include="..\custom\products\products.h" />
+    <ClInclude Include="..\custom\zt_ini_parser.h" />
+    <ClInclude Include="..\dev\zt9611\zt9611_desc.h" />
+    <ClInclude Include="..\dev\zt9612\fw_download.h" />
+    <ClInclude Include="..\dev\zt9612\zt9612_power.h" />
+    <ClInclude Include="..\dev\zt9612\zt9612_rx.h" />
+    <ClInclude Include="..\dev\zt9612\zt9612_tx.h" />
+    <ClInclude Include="..\dev\zt_device.h" />
+    <ClInclude Include="..\hif\hif_io.h" />
+    <ClInclude Include="..\hif\zt_btserial.h" />
+    <ClInclude Include="..\hif\zt_btusb.h" />
+    <ClInclude Include="..\hif\zt_hci2ahb.h" />
+    <ClInclude Include="..\hif\zt_hif.h" />
+    <ClInclude Include="..\hif\zt_serial.h" />
+    <ClInclude Include="..\hif\zt_usb.h" />
+    <ClInclude Include="..\hif\zt_wfserial.h" />
+    <ClInclude Include="..\hif\zt_wfusb.h" />
+    <ClInclude Include="..\include\x32\libusb.h" />
+    <ClInclude Include="..\include\x64\libusb.h" />
+    <ClInclude Include="..\misc\ztop_misc.h" />
+    <ClInclude Include="..\os_sal\zt_os_file.h" />
+    <ClInclude Include="..\os_sal\zt_os_mem.h" />
+    <ClInclude Include="..\utils\zt_errorno.h" />
+    <ClInclude Include="..\utils\zt_log.h" />
+    <ClInclude Include="..\utils\zt_types.h" />
+    <ClInclude Include="..\ztop_mp.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\business\bt\zt_bt_base_ops.c" />
+    <ClCompile Include="..\core\zt_core_dbg.c" />
+    <ClCompile Include="..\core\zt_core_msg.c" />
+    <ClCompile Include="..\custom\zt_ini_parser.c" />
+    <ClCompile Include="..\dev\zt9611\zt9611.c" />
+    <ClCompile Include="..\dev\zt9612\fw_download.c" />
+    <ClCompile Include="..\dev\zt9612\zt9612.c" />
+    <ClCompile Include="..\dev\zt9612\zt9612_power.c" />
+    <ClCompile Include="..\dev\zt9612\zt9612_rx.c" />
+    <ClCompile Include="..\dev\zt9612\zt9612_tx.c" />
+    <ClCompile Include="..\dev\zt_device.c" />
+    <ClCompile Include="..\hif\hif_io.c" />
+    <ClCompile Include="..\hif\zt_btserial.c" />
+    <ClCompile Include="..\hif\zt_btusb.c" />
+    <ClCompile Include="..\hif\zt_hci2ahb.c" />
+    <ClCompile Include="..\hif\zt_hif.c" />
+    <ClCompile Include="..\hif\zt_serial.c" />
+    <ClCompile Include="..\hif\zt_usb.c" />
+    <ClCompile Include="..\hif\zt_wfserial.c" />
+    <ClCompile Include="..\hif\zt_wfusb.c" />
+    <ClCompile Include="..\Main.c" />
+    <ClCompile Include="..\misc\ztop_misc.c" />
+    <ClCompile Include="..\os_sal\zt_os_file.c" />
+    <ClCompile Include="..\ztop_mp.c" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
