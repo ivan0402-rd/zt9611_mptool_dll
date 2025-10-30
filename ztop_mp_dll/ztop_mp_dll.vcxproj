@@ -108,7 +108,7 @@
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(SolutionDir)include\x32;$(SolutionDir)os_sal;$(SolutionDir)hif;$(SolutionDir)core;$(SolutionDir)dev;$(SolutionDir)dev\zt9612;$(SolutionDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)custom\products;$(SolutionDir)custom;$(SolutionDir)include\x64;$(SolutionDir)os_sal;$(SolutionDir)hif;$(SolutionDir)core;$(SolutionDir)misc;$(SolutionDir)dev;$(SolutionDir)dev\zt9611;$(SolutionDir)dev\zt9612;$(SolutionDir)business\bt;$(SolutionDir)business\wf;$(SolutionDir)utils;$(SolutionDir)</AdditionalIncludeDirectories>
       <CallingConvention>Cdecl</CallingConvention>
     </ClCompile>
     <Link>
