@@ -62,8 +62,8 @@ int main() {
 	return 0; // 程式成功退出
 }
 
+
 // 處理單一指令及參數
-int cmd_load_bin(char* args[], int num_args);
 void process_command(char* input_line) {
 	char* command;
 	char* args[MAX_ARGS]; // 用於儲存參數的字串指標陣列
@@ -98,43 +98,28 @@ void process_command(char* input_line) {
 		cmd_load_bin(args, num_args);
 	}
 	else if (strcmp(command, "exit") == 0) {
+		printf("等待資源釋放...\n");
+		cmd_exit(args, num_args);
 		printf("感謝使用，再見！\n");
 		exit(0); // 退出程式
 	}
+	else if (strcmp(command, "tx_test") == 0) {
+		cmd_wifi_tx_test(args, num_args);
+	}
+	else if (strcmp(command, "rx_test") == 0) {
+		cmd_wifi_rx_test(args, num_args);
+	}
+	else if (strcmp(command, "efuse_read") == 0) {
+		cmd_efuse_read(args, num_args);
+	}
+	else if (strcmp(command, "efuse_write") == 0) {
+		cmd_efuse_write(args, num_args);
+	}
+	else if (strcmp(command, "func_test") == 0) {
+		cmd_func_test(args, num_args);
+	}
+
 	else {
 		printf("未知指令：'%s'。輸入 'help' 查看可用指令。\n", command);
 	}
-}
-
-static void* g_handle = NULL;
-int cmd_load_bin(char* args[], int num_args)
-{
-	//printf("===DLL VERSION: %s===\n", zt_mp_dll_version());
-
-	if (num_args == 0)
-	{
-		printf("Try to open %s\n\n", "zt9612_fw.bin");
-		g_handle = zt_mp_usb_open(0x350B, 0x9611, "zt9611_fw.bin");
-	}
-	else
-	{
-		printf("Try to open %s\n\n", args[0]);
-		g_handle = zt_mp_usb_open(0x350B, 0x9611, args[0]);
-	}
-
-
-
-	Sleep(500);
-	
-	if (g_handle)
-		return 0;
-	else
-		return -1;
-
-	zt_mp_mp_ctrl(g_handle, 1);
-
-	Sleep(1000);
-
-
-
 }

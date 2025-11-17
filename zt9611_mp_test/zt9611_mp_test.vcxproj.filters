@@ -18,5 +18,8 @@
     <ClCompile Include="zt9611_mp_test.c">
       <Filter>來源檔案</Filter>
     </ClCompile>
+    <ClCompile Include="zt9611_func_impl.c">
+      <Filter>來源檔案</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
