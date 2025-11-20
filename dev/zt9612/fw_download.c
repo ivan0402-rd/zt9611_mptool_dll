@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only
 /*
  * firmware download
  * Copyright (c) 2023-2024 Shandong ZTop Microelectronics Co., Ltd
@@ -437,6 +437,16 @@ __load_firmware_exit:
 int set_fw_ram_addr(struct hif_node_st *hif_node, uint32_t fw_addr);
 int run_lmac_fw(struct hif_node_st *hif_node);
 int zt9611_wait_wifi_dfeclk_enable(struct hif_node_st *hif_node, uint32_t timeout_ms);
+int zt9611_get_rf_version(struct hif_node_st *hif_node, uint32_t *ver);
+int zt9611_get_mdm_phycfg(struct hif_node_st *hif_node, uint32_t *mdm);
+int zt9611_get_agc_load_version(struct hif_node_st *hif_node, uint32_t rf,
+                                         uint32_t *clkctrl_addr, uint8_t *ver);
+int zt9611_stop_agc_fsm(struct hif_node_st *hif_node, uint32_t agc, uint32_t *agc_ctl,
+                              uint32_t* mem_clk, uint8_t agc_ver, uint32_t clkctrl_addr);
+int zt9611_start_agc_fsm(struct hif_node_st *hif_node, uint32_t agc, uint32_t agc_ctl,
+                                uint32_t mem_clk, uint8_t agc_ver, uint32_t clkctrl_addr);
+int zt9611_check_agc_status(struct hif_node_st *hif_node, uint8_t agc_ver);
+
 int run_bt_fw(struct hif_node_st *hif_node);
 int sideroad_txd_send_check(struct hif_node_st *hif_node);
 
@@ -565,6 +575,10 @@ int zt9611_load_firmware(struct hif_node_st *hif_node)
     uint8_t *w_buf = NULL;
     int ret, i;
 
+    uint32_t rf, agc, clkctrl_addr;
+    uint8_t agc_ver;
+    uint32_t agc_ctrl, mem_clk;
+
     time_start = get_current_time_ms();
 
     /* start to download firmware */
@@ -583,6 +597,7 @@ int zt9611_load_firmware(struct hif_node_st *hif_node)
     pos += sizeof(fw_file_header);
     /* switch to wf */
     zt_hci2ahb_switch(hif_node, 0);
+
     if (fw_file_header.firmware_type == 0x9611) {
         ztop_log_info("start dowanload fw", __func__);
         for (i = 0; i < fw_file_header.firmware_num; i++) {
@@ -617,20 +632,56 @@ int zt9611_load_firmware(struct hif_node_st *hif_node)
                 return -1;
             }
             zt_kfree(w_buf);
-            #if 1
+
             if (i == 1) {
                 ztop_log_info("run wlan fw");
                 run_lmac_fw(hif_node);
+
                 /* enable dfe480M */
                 zt9611_wait_wifi_dfeclk_enable(hif_node, 10);
+                /* ------------------------------get agc info and stop agc fsm------------------- */
+                if (zt9611_get_mdm_phycfg(hif_node, &rf) != 0) {
+                    ztop_log_err("get mdm phy cfg fail, when load agc");
+                    return -1;
+                }
+                ztop_log_info("rf version: %u", rf);
+                switch (rf) {
+                    case MDM_PHY_CONFIG_TRIDENT:
+                        agc = AGC_RWNXAGCCNTL_ADDR;
+                        break;
+                    case MDM_PHY_CONFIG_ELMA:
+                    case MDM_PHY_CONFIG_KARST:
+                        agc = RIU_RWNXAGCCNTL_ADDR;
+                        break;
+                    default:
+                        ztop_log_err("agc value set fail!!!");
+                        return -1;
+                }
+
+                ztop_log_dbg("agc_ctrl_Reg:%#x", SYS_ADDR_TO_WIFI6(agc));
+
+                if (zt9611_get_agc_load_version(hif_node, rf, &clkctrl_addr, &agc_ver) != 0) {
+                    ztop_log_err("get agc load version fail");
+                    return -1;
+                }
+                ztop_log_info("agc_version:%#x", agc_ver);
+                ztop_log_dbg("stop agc fsm +++");
+                zt9611_stop_agc_fsm(hif_node, agc, &agc_ctrl, &mem_clk, agc_ver, clkctrl_addr);
             } else if (i == 2) {
+                /* AGC BIN load ok, start agc fsm */
+                if (zt9611_check_agc_status(hif_node, agc_ver) != 0) {
+                    ztop_log_err("check agc status fail");
+                    return -1;
+                }
+                ztop_log_dbg("start agc fsm ---");
+                zt9611_start_agc_fsm(hif_node, agc, agc_ctrl, mem_clk, agc_ver, clkctrl_addr);
+
                 /* switch to bt */
                 zt_hci2ahb_switch(hif_node, 1);
             } else if (i == 4) {
                 ztop_log_info("run bt fw");
                 run_bt_fw(hif_node);
             }
-            #endif
         }
     }
 

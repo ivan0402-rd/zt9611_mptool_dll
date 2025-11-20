@@ -167,6 +167,7 @@
     <ClInclude Include="..\business\bt\zt_bt_hci_def.h" />
     <ClInclude Include="..\core\zt_core_dbg.h" />
     <ClInclude Include="..\core\zt_core_msg.h" />
+    <ClInclude Include="..\core\zt_script.h" />
     <ClInclude Include="..\custom\products\custom_zt9612_default.h" />
     <ClInclude Include="..\custom\products\products.h" />
     <ClInclude Include="..\custom\zt_ini_parser.h" />
@@ -199,6 +200,7 @@
     <ClCompile Include="..\business\bt\zt_bt_base_ops.c" />
     <ClCompile Include="..\core\zt_core_dbg.c" />
     <ClCompile Include="..\core\zt_core_msg.c" />
+    <ClCompile Include="..\core\zt_script.c" />
     <ClCompile Include="..\custom\zt_ini_parser.c" />
     <ClCompile Include="..\dev\zt9611\zt9611.c" />
     <ClCompile Include="..\dev\zt9612\fw_download.c" />

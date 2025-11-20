@@ -1,4 +1,6 @@
+#include "zt_types.h"
 #include "zt_hif.h"
+#include "zt9611_desc.h"
 #include "fw_download.h"
 #include "zt_hci2ahb.h"
 #include "zt_log.h"
@@ -110,7 +112,61 @@ const struct device_info_ops __zt9611_usb_device_info = {
 
 #define AON_GPIO_PU0                        0x1120
 
-#define LMAC_FW_RUN_ADDR        0x60030000
+#define SIDEROAD_BASE_ADDR                  0x2402B000
+#define SET_FW_ADDR_REG                     (SIDEROAD_BASE_ADDR + 0x0028)
+#define SIDEROAD_UDISK_DMA_STATE_REG        (SIDEROAD_BASE_ADDR + 0x00E0)
+#define SIDEROAD_DMA_BUSY_BIT               7
+#define SIDEROAD_RX_DMA_BUSY_BIT            8
+#define SIDEROAD_TX_DMA_BUSY_BIT            9
+#define SIDEROAD_HW_FLOW_CTRL_RETRY_CNT     10 // 硬件流控，软件判?�时?�retry次数
+
+#define LMAC_FW_RUN_ADDR                    0x60030000
+#define MAC_CTRL_BASE_ADDR                  0x28000000
+
+/* ============================= AGC Register ============================= */
+#define SYS_ADDR_TO_WIFI6(addr)             (MAC_CTRL_BASE_ADDR | (addr))
+
+/* System Controller Registers */
+#define SYSCTRL_SIGNATURE_ADDR          0x00900000
+
+/* Modem Status */
+#define MDM_HDMCONFIG_ADDR                  0x00C00000
+/* Clock gating configuration */
+#define MDM_MEMCLKCTRL0_ADDR                0x00C00848
+#define MDM_CLKGATEFCTRL0_ADDR              0x00C00874
+#define CRM_CLKGATEFCTRL0_ADDR              0x00940010
+
+
+/* AGC RAM */
+#define PHY_AGC_UCODE_ADDR                  0x00C0A000
+
+/* RIU */
+#define RIU_RWNXVERSION_ADDR                0x00C0B000
+#define RIU_RWNXDYNAMICCONFIG_ADDR          0x00C0B008
+#define RIU_AGCMEMBISTSTAT_ADDR             0x00C0B238
+#define RIU_AGCMEMSIGNATURESTAT_ADDR        0x00C0B23C
+
+/* RF ITF */
+#define FPGAB_MPIF_SEL_ADDR                 0x00C10030
+#define RF_V6_DIAGPORT_CONF1_ADDR           0x00C10010
+#define RF_v6_PHYDIAG_CONF1_ADDR            0x00C10018
+
+#define RF_V7_DIAGPORT_CONF1_ADDR           0x00F10010
+#define RF_v7_PHYDIAG_CONF1_ADDR            0x00F10018
+
+/// RFMODE field mask
+#define MDM_RFMODE_MASK     ((uint32_t)0x000F0000)
+/// RFMODE field LSB position
+#define MDM_RFMODE_LSB      16
+#define __MDM_PHYCFG_FROM_VERS(v)  (((v) & MDM_RFMODE_MASK) >> MDM_RFMODE_LSB)
+
+/// AGC load version field mask
+#define RIU_AGC_LOAD_MASK          ((uint32_t)0x00C00000)
+/// AGC load version field LSB position
+#define RIU_AGC_LOAD_LSB           22
+#define __RIU_AGCLOAD_FROM_VERS(v) (((v) & RIU_AGC_LOAD_MASK) >> RIU_AGC_LOAD_LSB)
+
+#define __FPGA_TYPE(v)             (((v) & 0xFFFF0000) >> 16)
 
 void zt9611_lmac_fw_dl_hw_pre(struct hif_node_st *hif_node)
 {
@@ -130,14 +186,6 @@ void zt9611_lmac_fw_dl_hw_pre(struct hif_node_st *hif_node)
         zt_wf_hw_write_reg(hif_node, addr, &val_16, sizeof(val_16));
     }
 }
-
-#define SIDEROAD_BASE_ADDR      0x2402B000
-#define SET_FW_ADDR_REG         (SIDEROAD_BASE_ADDR + 0x0028)
-#define SIDEROAD_UDISK_DMA_STATE_REG  (SIDEROAD_BASE_ADDR + 0x00E0)
-#define SIDEROAD_DMA_BUSY_BIT         7
-#define SIDEROAD_RX_DMA_BUSY_BIT      8
-#define SIDEROAD_TX_DMA_BUSY_BIT      9
-#define SIDEROAD_HW_FLOW_CTRL_RETRY_CNT  1 // 硬件流控，软件判断时的retry次数
 
 int set_fw_ram_addr(struct hif_node_st *hif_node, uint32_t fw_addr)
 {
@@ -189,7 +237,7 @@ static void pinmux_and_gpio_config(struct hif_node_st *hif_node)
     val = 0x5555;
     zt_wf_hw_write_reg(hif_node, addr, &val, sizeof(val));
 
-#if 1 /* SDIO 封装使用GPIO 27&28 作为DBG_UART  */
+#if 1 /* SDIO 封�?使用GPIO 27&28 作为DBG_UART  */
     addr = AON_GPIO_MODE3_REG;
     zt_wf_hw_read_reg(hif_node, addr, &val, sizeof(val));
     ztop_log_info("read reg[%#x] = %#x", addr, val);
@@ -209,7 +257,7 @@ static void pinmux_and_gpio_config(struct hif_node_st *hif_node)
     ztop_log_info("read reg[%#x] = %#x", addr, val);
 #endif
 
-#if 1 /* USB 封装使用GPIO 13&14 作为DBG_UART  */
+#if 1 /* USB 封�?使用GPIO 13&14 作为DBG_UART  */
     addr = AON_GPIO_MODE1_REG;
 
     val = (0x0 << 0     //
@@ -237,7 +285,7 @@ static void pinmux_and_gpio_config(struct hif_node_st *hif_node)
     ztop_log_info("read reg[%#x] = %#x", addr, val);
 #endif
 
-    /* 配置对应GPIO管脚上下拉 */
+    /* ?�置对�?GPIO管�?上�???*/
     addr = AON_GPIO_PU0;
     zt_wf_hw_read_reg(hif_node, addr, &val, sizeof(val));
     ztop_log_info("gpio pu0 read reg[%#x] = %#x", addr, val);
@@ -282,7 +330,7 @@ int zt9611_wf_power_on(struct hif_node_st *hif_node)
     uint32_t addr;
     int timeout_cnt;
 
-    /* strap pin上电模式 */
+    /* strap pin上电模�? */
     addr = AON_SYM_PWC_ISO_FUNC_EN_REG;
     if (zt_wf_hw_read_reg(hif_node, addr, &val, sizeof(val)) != 0) {
         ztop_log_err("zt9611 read reg[%#x] fail", addr);
@@ -406,7 +454,7 @@ int zt9611_wait_wifi_dfeclk_enable(struct hif_node_st *hif_node, uint32_t timeou
             return -1;
         }
         if (zt_wf_hw_read_reg(hif_node, addr, &val, sizeof(val)) != 0) {
-            ztop_log_err("read reg[%#x] fail\r\n", addr);
+            ztop_log_err("read reg[%#x] fail", addr);
             return -1;
         }
     }
@@ -414,6 +462,168 @@ int zt9611_wait_wifi_dfeclk_enable(struct hif_node_st *hif_node, uint32_t timeou
     ztop_log_info("wifi fw enable dfe clk success");
     return 0;
 }
+
+int zt9611_get_rf_version(struct hif_node_st *hif_node, uint32_t *ver)
+{
+    uint32_t val;
+    uint32_t addr = SYS_ADDR_TO_WIFI6(MDM_HDMCONFIG_ADDR);
+
+    if (zt_wf_hw_read_reg(hif_node, addr, &val, sizeof(val)) != 0) {
+        ztop_log_err("read reg[%#x] fail", addr);
+        return -1;
+    }
+    *ver = val;
+    return 0;
+}
+
+int zt9611_get_mdm_phycfg(struct hif_node_st *hif_node, uint32_t *mdm)
+{
+    uint32_t ver;
+
+    if (zt9611_get_rf_version(hif_node, &ver) != 0) {
+        return -1;
+    }
+
+    ver = __MDM_PHYCFG_FROM_VERS(ver);
+
+    switch(ver) {
+        case MDM_PHY_CONFIG_TRIDENT:
+        case MDM_PHY_CONFIG_ELMA:
+        case MDM_PHY_CONFIG_KARST:
+            break;
+        default:
+            ztop_log_err("bad rf version:%#x", ver);
+            return -1;
+    }
+    *mdm = ver;
+    return 0;
+}
+
+int zt9611_get_agc_load_version(struct hif_node_st *hif_node, uint32_t rf,
+                                         uint32_t *clkctrl_addr, uint8_t *ver)
+{
+    uint32_t addr, val;
+
+    if (rf != MDM_PHY_CONFIG_KARST) { /* Trident and Elma PHY use old method */
+        *clkctrl_addr = MDM_MEMCLKCTRL0_ADDR;
+        *ver = 0;
+        return 0;
+    }
+    addr = SYS_ADDR_TO_WIFI6(SYSCTRL_SIGNATURE_ADDR);
+    if (zt_wf_hw_read_reg(hif_node, addr, &val, sizeof(val)) != 0) {
+        ztop_log_err("read reg[%#x] fail, when get agc version", addr);
+        return -1;
+    }
+    ztop_log_dbg("read reg[%#x]: %#x", addr, val);
+    if (__FPGA_TYPE(val) == 0xc0ca) {
+        *clkctrl_addr = CRM_CLKGATEFCTRL0_ADDR;
+    } else {
+        *clkctrl_addr = MDM_CLKGATEFCTRL0_ADDR;
+    }
+    /* Read RIU version register */
+    addr = SYS_ADDR_TO_WIFI6(RIU_RWNXVERSION_ADDR);
+    if (zt_wf_hw_read_reg(hif_node, addr, &val, sizeof(val)) != 0) {
+        ztop_log_err("read reg[%#x] fail, when get agc version", addr);
+        return -1;
+    }
+    ztop_log_dbg("read reg[%#x]: %#x", addr, val);
+    *ver = __RIU_AGCLOAD_FROM_VERS(val);
+
+    return 0;
+}
+
+int zt9611_stop_agc_fsm(struct hif_node_st *hif_node, uint32_t agc, uint32_t *agc_ctl,
+                              uint32_t* mem_clk, uint8_t agc_ver, uint32_t clkctrl_addr)
+{
+    uint32_t addr, val;
+
+    /* First read agcctnl and clock registers */
+    addr = SYS_ADDR_TO_WIFI6(clkctrl_addr);
+    if (zt_wf_hw_read_reg(hif_node, addr, mem_clk, sizeof(*mem_clk)) != 0) {
+        ztop_log_err("read reg[%#x] fail, when stop agc fsm", addr);
+        return -1;
+    }
+
+    /* Stop state machine : xxAGCCNTL0[AGCFSMRESET]=1 */
+    addr = SYS_ADDR_TO_WIFI6(agc);
+    if (zt_wf_hw_read_reg(hif_node, addr, agc_ctl, sizeof(*agc_ctl)) != 0) {
+        ztop_log_err("read reg[%#x] fail, when stop agc fsm", addr);
+        return -1;
+    }
+    val = *agc_ctl;
+    val |= ZT_BIT(12);
+    zt_wf_hw_write_reg(hif_node, addr, &val, sizeof(val));
+
+    /* Force clock */
+    addr = SYS_ADDR_TO_WIFI6(clkctrl_addr);
+    val = *agc_ctl;
+    if (agc_ver > 0) {
+        val |= ZT_BIT(29);
+    } else {
+        val &= ~(ZT_BIT(3));
+    }
+    zt_wf_hw_write_reg(hif_node, addr, &val, sizeof(val));
+
+    return 0;
+}
+
+int zt9611_start_agc_fsm(struct hif_node_st *hif_node, uint32_t agc, uint32_t agc_ctl,
+                                uint32_t mem_clk, uint8_t agc_ver, uint32_t clkctrl_addr)
+{
+    uint32_t addr, val;
+
+    /* Release clock */
+    addr = SYS_ADDR_TO_WIFI6(clkctrl_addr);
+    if (agc_ver > 0) {
+        val = mem_clk & ~(ZT_BIT(29));
+    } else {
+        val = mem_clk | ZT_BIT(3);
+    }
+    zt_wf_hw_write_reg(hif_node, addr, &val, sizeof(val));
+    /* Restart state machine: xxAGCCNTL0[AGCFSMRESET]=0 */
+    addr = SYS_ADDR_TO_WIFI6(agc);
+    val = agc_ctl & ~(ZT_BIT(12));
+    zt_wf_hw_write_reg(hif_node, addr, &val, sizeof(val));
+    return 0;
+}
+
+int zt9611_check_agc_status(struct hif_node_st *hif_node, uint8_t agc_ver)
+{
+    uint32_t addr, val;
+
+    if (agc_ver != 1) {
+        return 0;
+    }
+
+    /* Run BIST to ensure that the AGC RAM was correctly loaded */
+    addr = SYS_ADDR_TO_WIFI6(RIU_RWNXDYNAMICCONFIG_ADDR);
+    val = ZT_BIT(28);
+    zt_wf_hw_write_reg(hif_node, addr, &val, sizeof(val));
+
+    while (1) {
+        if (zt_wf_hw_read_reg(hif_node, addr, &val, sizeof(val)) != 0) {
+            ztop_log_err("read reg[%#x] fail", addr);
+            return -1;
+        }
+        if (!(val & ZT_BIT(28))) {
+            break;
+        }
+    }
+    addr = SYS_ADDR_TO_WIFI6(RIU_AGCMEMBISTSTAT_ADDR);
+    if (zt_wf_hw_read_reg(hif_node, addr, &val, sizeof(val)) != 0) {
+        ztop_log_err("read reg[%#x] fail", addr);
+        return -1;
+    }
+    if (!(val & ZT_BIT(0))) {
+        addr = SYS_ADDR_TO_WIFI6(RIU_AGCMEMSIGNATURESTAT_ADDR);
+        zt_wf_hw_read_reg(hif_node, addr, &val, sizeof(val));
+        ztop_log_err("agc ram not loaded correctly reg[%#x]: %#x", addr, val);
+        return -1;
+    }
+
+    return 0;
+}
+
 
 int zt9611_bt_power_on(struct hif_node_st *hif_node)
 {

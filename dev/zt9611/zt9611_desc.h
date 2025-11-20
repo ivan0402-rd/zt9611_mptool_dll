@@ -370,5 +370,13 @@ struct zt9611_sideroad_rxd {
 #define TRANSFER_BLOCK_SIZE    512
 #define FW_BLOCK_SIZE           (TRANSFER_BLOCK_SIZE - TXDESC_SIZE_SIDEROAD - TXDESC_PACK_LEN)
 
+#define MDM_PHY_CONFIG_TRIDENT     0
+#define MDM_PHY_CONFIG_ELMA        1
+#define MDM_PHY_CONFIG_KARST       2
+
+/* AGC (trident) */
+#define AGC_RWNXAGCCNTL_ADDR                0x00C02060
+#define RIU_RWNXAGCCNTL_ADDR                0x00C0B390
+
 
 #endif
