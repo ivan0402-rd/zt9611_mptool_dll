@@ -396,6 +396,12 @@ ZT_DLL_EXPORT void zt_mp_uart_close(void* handle)
 
 ZT_DLL_EXPORT int zt_mp_mp_ctrl(void* handle, uint8_t mode)
 {
+	struct hif_node_st* hif_node = (struct hif_node_st*)handle;
+
+	if (hif_node->hif_dev.pid == 0x9611) {
+		return 0;
+	}
+
 	return zt_dbg_mp_mode_ctrl((struct hif_node_st*)handle, mode);
 }
 
@@ -491,12 +497,12 @@ ZT_DLL_EXPORT int zt_mp_temperature_get(void* handle, uint16_t* pvalue)
 
 ZT_DLL_EXPORT int zt_mp_reg_read(void* handle, uint32_t addr, uint8_t* buffer, uint32_t len)
 {
-	return zt_dbg_wifi_reg_read((struct hif_node_st*)handle, addr, buffer, len);
+	return zt_wf_hw_read_reg_exp(handle, addr, buffer, len);
 }
 
 ZT_DLL_EXPORT int zt_mp_reg_write(void* handle, uint32_t addr, uint8_t* buffer, uint32_t len)
 {
-	return zt_dbg_wifi_reg_write((struct hif_node_st*)handle, addr, buffer, len);
+	return zt_wf_hw_write_reg_exp(handle, addr, buffer, len);
 }
 
 ZT_DLL_EXPORT int zt_mp_mem_read(void* handle, uint32_t addr, uint8_t* buffer, uint32_t len)
@@ -851,6 +857,10 @@ ZT_DLL_EXPORT int zt_mp_trx_ctrl(void* handle, uint8_t rf_ch, uint8_t mode, uint
     int ret;
     struct hif_node_st* hif_node = (struct hif_node_st*)handle;
 
+	if (hif_node->hif_dev.pid == 0x9611) {
+		return 0;
+	}
+
     if (hif_node->hif_dev.pid == 0x9611) {
         need_ack = 1;
     }
@@ -944,6 +954,11 @@ ZT_DLL_EXPORT int zt_mp_always_test_cfg_handle(void* handle, char** param, int p
 ZT_DLL_EXPORT int zt_mp_msg_tsensor_set(void* handle, uint8_t enable)
 {
 	struct hif_node_st* hif_node = (struct hif_node_st*)handle;
+
+	if (hif_node->hif_dev.pid == 0x9611) {
+		return 0;
+	}
+
 	return zt_dbg_ctrl_tsensor_handle(hif_node, enable);
 }
 
@@ -998,6 +1013,8 @@ ZT_DLL_EXPORT int zt_mp_trx_test_rx_per_stat_handle(void* handle, struct str_str
 
 	struct rx_per_stat per_stat;
 
+	struct trx_hw_stat trx_stat;
+
 	int write_size;
 	uint32_t o_buf_size = 128;
 	uint8_t* o_buf = NULL;
@@ -1019,7 +1036,7 @@ ZT_DLL_EXPORT int zt_mp_trx_test_rx_per_stat_handle(void* handle, struct str_str
 		return -1;
 	}
 	write_size = 0;
-
+#if 0
 	ret = ztop_msg_rx_per_set(hif_node, rx_pkt_total_cnt, &per_stat);
 	if (ret == 0) {
 		write_size += scnprintf(o_buf + write_size, o_buf_size - write_size, "mac_rx_ok_count: %u.\r\n", per_stat.mac_rx_ok_count);
@@ -1029,7 +1046,17 @@ ZT_DLL_EXPORT int zt_mp_trx_test_rx_per_stat_handle(void* handle, struct str_str
 	else {
 		write_size += scnprintf(o_buf + write_size, o_buf_size - write_size, "rx per stat set failed\r\n");
 	}
+#else
 
+	ret = zt_mp_trx_hard_stat_get(hif_node, &trx_stat);
+	if (ret == 0) {
+		write_size += scnprintf(o_buf + write_size, o_buf_size - write_size, "mac_rx_ok_count: %u.\r\n", trx_stat.mac_rx_ok_count);
+	}
+	else {
+		write_size += scnprintf(o_buf + write_size, o_buf_size - write_size, "trx hard stat get failed\r\n");
+	}
+
+#endif
 	o_buf[write_size] = '\0';
 	*out_buf = o_buf;
 	*out_buf_len = write_size;
@@ -1310,6 +1337,10 @@ ZT_DLL_EXPORT int zt_mp_ctrl_rx_ant_handle(void* handle, struct str_struct* para
     char* s_val;
     uint32_t val;
 
+	if (hif_node->hif_dev.pid == 0x9611) {
+		*out_buf_len = 0;
+		return 0;
+	}
     if (hif_node->hif_dev.pid == 0x9611) {
         need_ack = 1;
     }

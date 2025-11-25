@@ -97,7 +97,7 @@ enum ZT_CORE_DBG_CMD {
 	ZT_CORE_DBG_RX_GAIN_FIX = 1024 + 28,
 	ZT_CORE_DBG_TSENSOR_SET = 1024 + 30,
 	ZT_CORE_DBG_INI_SET = 1024 + 32,
-	ZT_CORE_DBG_RX_PER_SET = 1024 + 34,
+	ZT_CORE_DBG_RX_PER_SET = 1024 + 76,
 
 	ZT_CORE_DBG_WIFI_REG_READ = 1024 + 64,
 	ZT_CORE_DBG_WIFI_REG_WRITE = 1024 + 66,
@@ -626,8 +626,8 @@ int zt_dbg_trx_ctrl(struct hif_node_st *hif_node, uint8_t rf_ch, uint8_t mode, u
 int zt_dbg_xtal_freq_cal_set(struct hif_node_st *hif_node, uint16_t value);
 int zt_dbg_xtal_freq_cal_get(struct hif_node_st *hif_node, uint16_t *pvalue);
 int zt_dbg_temperature_get(struct hif_node_st *hif_node, uint16_t *pvalue);
-int zt_dbg_wifi_reg_read(struct hif_node_st *hif_node, uint32_t addr, uint8_t *buffer, uint32_t len);
-int zt_dbg_wifi_reg_write(struct hif_node_st *hif_node, uint32_t addr, uint8_t *buffer, uint32_t len);
+//int zt_dbg_wifi_reg_read(struct hif_node_st *hif_node, uint32_t addr, uint8_t *buffer, uint32_t len);
+//int zt_dbg_wifi_reg_write(struct hif_node_st *hif_node, uint32_t addr, uint8_t *buffer, uint32_t len);
 int zt_dbg_phy_reg_read(struct hif_node_st *hif_node, uint16_t addr, uint8_t *buffer, uint16_t len);
 int zt_dbg_phy_reg_write(struct hif_node_st *hif_node, uint16_t addr, uint8_t *buffer, uint16_t len);
 int zt_dbg_wifi_mem_read(struct hif_node_st *hif_node, uint32_t addr, uint8_t *buffer, uint32_t len);

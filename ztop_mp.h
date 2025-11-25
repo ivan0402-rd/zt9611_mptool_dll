@@ -509,6 +509,17 @@ ZT_DLL_EXPORT int zt_mp_ctrl_rx_ant_handle(void* handle, struct str_struct* para
 /// <returns></returns>
 ZT_DLL_EXPORT int zt_mp_trx_test_tx_handle(void* handle, struct str_struct* params, uint8_t** out_buf, uint32_t* out_buf_len);
 
+ZT_DLL_EXPORT int zt_mp_power_code(void* handle, uint8_t wf0_2g_power, uint8_t wf0_5g_power, uint8_t wf1_2g_power, uint8_t wf1_5g_power);
+ZT_DLL_EXPORT int zt_mp_get_power_code(void* handle, uint8_t* wf0_2g_power, uint8_t* wf0_5g_power, uint8_t* wf1_2g_power, uint8_t* wf1_5g_power);
+ZT_DLL_EXPORT int zt_mp_set_lpf_code(void* handle, uint8_t rate_idx, uint8_t power_idx);
+ZT_DLL_EXPORT int zt_mp_get_lpf_code(void* handle, uint8_t rate_idx, uint8_t* power_idx);
+
+ZT_DLL_EXPORT int zt_ini_custom_zt9612(const char* filename, void* data);
+
+//BT single tone
+ZT_DLL_EXPORT int zt_mp_blue_tx_start(void* handle, uint16_t mode, uint16_t idx);
+ZT_DLL_EXPORT int zt_mp_blue_tx_stop(void* handle, uint16_t mode);
+
 /* btmp function interface */
 ZT_DLL_EXPORT int zt_mp_btcore_read_soc_rigister(void *handle, uint32_t addr, uint32_t *val);
 ZT_DLL_EXPORT int zt_mp_btcore_write_soc_rigister(void *handle, uint32_t addr, uint32_t *val);
@@ -531,6 +542,29 @@ ZT_DLL_EXPORT int zt_wifi_serial_close_fw_frame_send(void *handle);
 
 ZT_DLL_EXPORT int zt_ini_custom_zt9612(const char *filename, void *data);
 
+//BT Reset
+ZT_DLL_EXPORT int zt_mp_btcore_set_hci_reset(void* handle);
+
+//BLE TX/RX
+ZT_DLL_EXPORT int zt_mp_btcore_ble_tx(void* handle);
+ZT_DLL_EXPORT int zt_mp_btcore_ble_rx(void* handle);
+ZT_DLL_EXPORT int zt_mp_btcore_ble_stop(void* handle, uint32_t *rx_count);
+
+//BT TX/RX
+ZT_DLL_EXPORT int zt_mp_btcore_bt_tx_start(void* handle);
+ZT_DLL_EXPORT int zt_mp_btcore_bt_tx_stop(void* handle);
+ZT_DLL_EXPORT int zt_mp_btcore_bt_rx_start(void* handle);
+ZT_DLL_EXPORT int zt_mp_btcore_bt_rx_stop(void* handle, uint32_t* rx_count);
+
+//BT BLE PARAM
+ZT_DLL_EXPORT int zt_mp_btcore_set_channel(void* handle, uint8_t channel);
+ZT_DLL_EXPORT int zt_mp_btcore_set_packet_type(void* handle, uint8_t packet_type);
+ZT_DLL_EXPORT int zt_mp_btcore_set_payload_type(void* handle, uint8_t payload_type);
+ZT_DLL_EXPORT int zt_mp_btcore_set_tx_packet_count(void* handle, uint16_t tx_packet_count);
+ZT_DLL_EXPORT int zt_mp_btcore_set_whiten_coeff(void* handle, uint8_t coeff);
+ZT_DLL_EXPORT int zt_mp_btcore_set_tx_gain_index(void* handle, int8_t index);
+ZT_DLL_EXPORT int zt_mp_btcore_set_address(void* handle, uint64_t address);
+ZT_DLL_EXPORT int zt_mp_btcore_set_rate(void* handle, uint8_t rate);
 #ifdef __cplusplus
 }
 #endif

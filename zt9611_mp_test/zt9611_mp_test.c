@@ -118,7 +118,18 @@ void process_command(char* input_line) {
 	else if (strcmp(command, "func_test") == 0) {
 		cmd_func_test(args, num_args);
 	}
-
+	else if (strcmp(command, "regr") == 0)
+	{
+		cmd_regr(args, num_args);
+	}
+	else if (strcmp(command, "regw") == 0)
+	{
+		cmd_regw(args, num_args);
+	}
+	else if (strcmp(command, "channel") == 0)
+	{
+		cmd_set_channel(args, num_args);
+	}
 	else {
 		printf("未知指令：'%s'。輸入 'help' 查看可用指令。\n", command);
 	}

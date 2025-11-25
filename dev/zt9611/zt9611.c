@@ -118,7 +118,7 @@ const struct device_info_ops __zt9611_usb_device_info = {
 #define SIDEROAD_DMA_BUSY_BIT               7
 #define SIDEROAD_RX_DMA_BUSY_BIT            8
 #define SIDEROAD_TX_DMA_BUSY_BIT            9
-#define SIDEROAD_HW_FLOW_CTRL_RETRY_CNT     10 // 硬件流控，软件判?�时?�retry次数
+#define SIDEROAD_HW_FLOW_CTRL_RETRY_CNT     50 // 硬件流控，软件判?�时?�retry次数
 
 #define LMAC_FW_RUN_ADDR                    0x60030000
 #define MAC_CTRL_BASE_ADDR                  0x28000000
@@ -319,6 +319,7 @@ int sideroad_txd_send_check(struct hif_node_st *hif_node)
             ztop_log_err("wait sideroad tx dma quit busy timeout");
             break;
         }
+        printf("i ==== %d\n\n", i);
     }
     return ret;
 }
