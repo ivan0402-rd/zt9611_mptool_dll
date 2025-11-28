@@ -12,7 +12,8 @@
 #include "zt_log.h"
 
 // #define ZT_MP_DLL_VERSION     "V1.1.3"
-#define ZT_MP_DLL_VERSION     "V1.1.4"  // rx_per
+//#define ZT_MP_DLL_VERSION     "V1.1.4"  // rx_per
+#define ZT_MP_DLL_VERSION     "V1.4.0"  // ZT9611 mp tool
 #define simple_strtol strtol
 #define scnprintf(buf, size, ...) _snprintf_s((buf), (size), _TRUNCATE, __VA_ARGS__)
 #define ztop_sscanf sscanf
@@ -542,12 +543,14 @@ ZT_DLL_EXPORT int zt_mp_efuse_physical_write(void* handle, uint16_t addr, uint8_
 
 ZT_DLL_EXPORT int zt_mp_efuse_get(void* handle, uint8_t sub_cmd, uint8_t* buffer, uint16_t len)
 {
-	return zt_dbg_efuse_get((struct hif_node_st*)handle, sub_cmd, buffer, len);
+	//return zt_dbg_efuse_get((struct hif_node_st*)handle, sub_cmd, buffer, len);
+	return native_9611_efuse_get((struct hif_node_st*)handle, sub_cmd, buffer, len);
 }
 
 ZT_DLL_EXPORT int zt_mp_efuse_set(void* handle, uint8_t sub_cmd, uint8_t* buffer, uint16_t len)
 {
-	return zt_dbg_efuse_set((struct hif_node_st*)handle, sub_cmd, buffer, len);
+	//return zt_dbg_efuse_set((struct hif_node_st*)handle, sub_cmd, buffer, len);
+	return native_9611_efuse_set((struct hif_node_st*)handle, sub_cmd, buffer, len);
 }
 
 ZT_DLL_EXPORT int zt_mp_leagcy_rate(void* handle, uint8_t rate, uint8_t bwIdx, uint8_t preamble_type)
