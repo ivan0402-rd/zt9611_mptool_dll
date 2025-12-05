@@ -218,7 +218,7 @@ int native_mp_get_lpf_code(void* handle, uint8_t rate_idx, uint8_t* power_idx)
 	if (*power_idx == 255)
 	{
 		*power_idx = 0;
-		return 0;
+		return -1;
 	}
 	else
 		return 0;

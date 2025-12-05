@@ -361,7 +361,7 @@ int cmd_efuse_read(char* args[], int num_args)
 
 	printf("value = 0x%x (%d)\n", value, ret);
 
-#elif 0
+#elif 1
 	uint8_t buf[10] = { 0 };
 	uint8_t efuse_code = 0;
 	uint16_t len = 6;
@@ -389,9 +389,15 @@ int cmd_efuse_read(char* args[], int num_args)
 	printf("MAC: %02X:%02X:%02X:%02X:%02X:%02X (%d)\n", buf[0], buf[1], buf[2], buf[3], buf[4], buf[5], ret);
 
 
-	//efuse_code = 0;
-	len = 6;
-	ret = zt_mp_efuse_logic_read(g_handle, 0x00, buf, 2);
+	efuse_code = 6;
+	len = 1;
+	ret = zt_mp_efuse_get(g_handle, efuse_code, buf, len);
+	//ret = zt_mp_efuse_logic_read(g_handle, 0xd0, buf, 6);
+	printf("Tempcal 0x%02x (%d)\n", buf[0], ret);
+
+
+	len = 1;
+	ret = zt_mp_efuse_logic_read(g_handle, 0xe1, buf, len);
 	//ret = zt_mp_efuse_logic_read(g_handle, 0xd0, buf, 6);
 	printf("CHIP_ID: %02X %02X (%d)\n", buf[0], buf[1],  ret);
 
@@ -457,7 +463,7 @@ int cmd_efuse_write(char* args[], int num_args)
 	//ZT_DLL_EXPORT int zt_mp_efuse_free_physpace_get(void* handle, uint16_t * size)
 	//ret = zt_mp_efuse_free_physpace_get(g_handle, &free_size);
 	//printf("efuse free size %d bytes (%d)\n", free_size, ret);
-
+/*
 	buf[0] = 0x12;
 	buf[1] = 0x34;
 	buf[2] = 0x56;
@@ -466,8 +472,15 @@ int cmd_efuse_write(char* args[], int num_args)
 
 	ret = zt_mp_efuse_set(g_handle, efuse_code, buf, len);
 	printf("POWERCAL 0x%x, 0x%x, 0x%x, 0x%x (%d)\n", buf[0], buf[1], buf[2], buf[3], ret);
+*/
 
+	efuse_code = 6;
+	buf[0] = 0x15;
+	len = 1;
 
+	ret = zt_mp_efuse_set(g_handle, efuse_code, buf, len);
+
+	printf("tempcal 0x%x (%d)\n", buf[0],  ret);
 	return 0;
 }
 

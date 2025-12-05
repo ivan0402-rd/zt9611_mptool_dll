@@ -966,13 +966,13 @@ static inline int __zt_dbg_common_efuse_write(struct hif_node_st* hif_node, uint
 
 int zt_dbg_efuse_logic_read(struct hif_node_st* hif_node, uint16_t addr, uint8_t* buffer, uint16_t len)
 {
-	ztop_log_info("zt_dbg_efuse_logic_read addr %x\n",addr);
+	//ztop_log_info("zt_dbg_efuse_logic_read addr %x\n",addr);
 	return __zt_dbg_common_efuse_read(hif_node, ZT_CORE_DBG_EFUSE_LOGIC_READ, addr, buffer, len);
 }
 
 int zt_dbg_efuse_logic_write(struct hif_node_st* hif_node, uint16_t addr, uint8_t* buffer, uint16_t len)
 {
-	ztop_log_info("zt_dbg_efuse_logic_write addr %x\n", addr);
+	//ztop_log_info("zt_dbg_efuse_logic_write addr %x\n", addr);
 	return __zt_dbg_common_efuse_write(hif_node, ZT_CORE_DBG_EFUSE_LOGIC_WRITE, addr, buffer, len);
 }
 
