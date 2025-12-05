@@ -958,9 +958,9 @@ ZT_DLL_EXPORT int zt_mp_msg_tsensor_set(void* handle, uint8_t enable)
 {
 	struct hif_node_st* hif_node = (struct hif_node_st*)handle;
 
-	//if (hif_node->hif_dev.pid == 0x9611) {
-	//	return 0;
-	//}
+	if (hif_node->hif_dev.pid == 0x9611) {
+		return 0;
+	}
 
 	return zt_dbg_ctrl_tsensor_handle(hif_node, enable);
 }
