@@ -347,6 +347,7 @@ ZT_DLL_EXPORT int zt_mp_btcore_test_mode_enable(void *handle)
     return bt_device_test_mode_enable(handle);
 }
 
+#if 0
 int bt_device_set_hci_reset(void *handle)
 {
     struct hif_node_st *hif_node = (struct hif_node_st*)handle;
@@ -379,6 +380,7 @@ ZT_DLL_EXPORT int zt_mp_btcore_hci_reset(void *handle)
 {
     return bt_device_set_hci_reset(handle);
 }
+#endif
 
 struct bt_chip_info_tag {
     uint8_t hci_version;

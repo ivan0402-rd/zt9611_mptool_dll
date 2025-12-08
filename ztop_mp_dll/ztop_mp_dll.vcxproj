@@ -165,6 +165,7 @@
   <ItemGroup>
     <ClInclude Include="..\business\bt\zt_bt_base_ops.h" />
     <ClInclude Include="..\business\bt\zt_bt_hci_def.h" />
+    <ClInclude Include="..\business\bt\zt_bt_mp_base.h" />
     <ClInclude Include="..\core\zt_core_dbg.h" />
     <ClInclude Include="..\core\zt_core_msg.h" />
     <ClInclude Include="..\core\zt_script.h" />
@@ -197,6 +198,7 @@
     <ClInclude Include="..\ztop_mp.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\business\bt\zt_bt_base_ext_ops.c" />
     <ClCompile Include="..\business\bt\zt_bt_base_ops.c" />
     <ClCompile Include="..\core\zt_core_dbg.c" />
     <ClCompile Include="..\core\zt_core_msg.c" />

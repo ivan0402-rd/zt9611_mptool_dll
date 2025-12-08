@@ -198,6 +198,9 @@
     <ClInclude Include="..\core\zt_script.h">
       <Filter>头文件\core</Filter>
     </ClInclude>
+    <ClInclude Include="..\business\bt\zt_bt_mp_base.h">
+      <Filter>头文件\business\bt</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\core\zt_core_dbg.c">
@@ -274,6 +277,9 @@
     </ClCompile>
     <ClCompile Include="..\core\zt_script.c">
       <Filter>源文件\core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\business\bt\zt_bt_base_ext_ops.c">
+      <Filter>源文件\business\bt</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

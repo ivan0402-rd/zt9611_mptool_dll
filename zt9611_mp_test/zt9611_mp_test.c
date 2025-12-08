@@ -130,6 +130,78 @@ void process_command(char* input_line) {
 	{
 		cmd_set_channel(args, num_args);
 	}
+	/// BT
+	else if (strcmp(command, "bt_enable") == 0)
+	{
+		cmd_bt_test_mode_enable(args, num_args);
+	}
+	else if (strcmp(command, "bt_reset") == 0)
+	{
+		cmd_bt_set_hci_reset(args, num_args);
+	}
+	else if (strcmp(command, "ble_tx") == 0)
+	{
+		cmd_ble_tx(args, num_args);
+	}
+	else if (strcmp(command, "ble_rx") == 0)
+	{
+		cmd_ble_rx(args, num_args);
+	}
+	else if (strcmp(command, "ble_stop") == 0)
+	{
+		cmd_ble_stop(args, num_args);
+	}
+
+	else if (strcmp(command, "bt_tx_start") == 0)
+	{
+		cmd_bt_tx_start(args, num_args);
+	}
+	else if (strcmp(command, "bt_tx_stop") == 0)
+	{
+		cmd_bt_tx_stop(args, num_args);
+	}
+	else if (strcmp(command, "bt_rx_start") == 0)
+	{
+		cmd_bt_rx_start(args, num_args);
+	}
+	else if (strcmp(command, "bt_rx_stop") == 0)
+	{
+		cmd_bt_rx_stop(args, num_args);
+	}
+	//PARAM
+	else if (strcmp(command, "bt_set_channel") == 0)
+	{
+		cmd_bt_set_channel(args, num_args);
+	}
+	else if (strcmp(command, "bt_set_packet_type") == 0)
+	{
+		cmd_bt_set_packet_type(args, num_args);
+	}
+	else if (strcmp(command, "bt_set_payload_type") == 0)
+	{
+		cmd_bt_set_payload_type(args, num_args);
+	}
+	else if (strcmp(command, "bt_set_tx_packet_count") == 0)
+	{
+		cmd_bt_set_tx_packet_count(args, num_args);
+	}
+	else if (strcmp(command, "bt_set_coeff") == 0)
+	{
+		cmd_bt_set_whiten_coeff(args, num_args);
+	}
+	else if (strcmp(command, "bt_set_tx_gain_index") == 0)
+	{
+		cmd_bt_set_tx_gain_index(args, num_args);
+	}
+	else if (strcmp(command, "bt_set_address") == 0)
+	{
+		cmd_bt_set_address(args, num_args);
+	}
+	else if (strcmp(command, "bt_set_rate") == 0)
+	{
+		cmd_bt_set_rate(args, num_args);
+	}
+
 	else {
 		printf("未知指令：'%s'。輸入 'help' 查看可用指令。\n", command);
 	}

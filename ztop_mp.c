@@ -13,7 +13,8 @@
 
 // #define ZT_MP_DLL_VERSION     "V1.1.3"
 //#define ZT_MP_DLL_VERSION     "V1.1.4"  // rx_per
-#define ZT_MP_DLL_VERSION     "V1.4.0"  // ZT9611 mp tool
+//#define ZT_MP_DLL_VERSION     "V1.4.0"  // ZT9611 mp tool
+#define ZT_MP_DLL_VERSION     "V1.4.1"  // support BT/BLE function
 #define simple_strtol strtol
 #define scnprintf(buf, size, ...) _snprintf_s((buf), (size), _TRUNCATE, __VA_ARGS__)
 #define ztop_sscanf sscanf

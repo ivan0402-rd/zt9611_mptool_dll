@@ -633,3 +633,260 @@ int cmd_set_channel(char* args[], int num_args)
 
 	return 0;
 }
+
+
+/// BT 
+
+int cmd_bt_test_mode_enable(char* args[], int num_args)
+{
+	int ret = zt_mp_btcore_test_mode_enable(g_handle);
+	if (ret == 0)
+		printf("bt enable success!!!\n");
+	else
+		printf("bt enable faile!!!\n");
+
+
+	return ret;
+}
+
+int cmd_bt_set_hci_reset(char* args[], int num_args)
+{
+	int ret = zt_mp_btcore_set_hci_reset(g_handle);
+	if (ret == 0)
+		printf("BT RESET SUCCESS!\n");
+	else
+		printf("BT RESET Fails!\n");
+
+
+	return ret;
+}
+
+
+int cmd_ble_tx(char* args[], int num_args)
+{
+	int ret = zt_mp_btcore_ble_tx(g_handle);
+	if (ret == 0)
+		printf("BLE TX SUCCESS!\n");
+	else
+		printf("BLE TX Fails!\n");
+
+}
+
+int cmd_ble_rx(char* args[], int num_args)
+{
+	int ret = zt_mp_btcore_ble_rx(g_handle);
+	if (ret == 0)
+		printf("BLE RX SUCCESS!\n");
+	else
+		printf("BLE RX Fails!\n");
+
+}
+
+int cmd_ble_stop(char* args[], int num_args)
+{
+	uint32_t rx_count;
+
+	int ret = zt_mp_btcore_ble_stop(g_handle, &rx_count);
+	if (ret == 0)
+	{
+		printf("ble rx total count === %d\n", rx_count);
+		printf("BLE STOP SUCCESS!\n");
+	}
+	else
+		printf("BLE STOP Fails!\n");
+
+}
+
+int cmd_bt_tx_start(char* args[], int num_args)
+{
+	int ret = zt_mp_btcore_bt_tx_start(g_handle);
+	if (ret == 0)
+		printf("BT TX START SUCCESS!\n");
+	else
+		printf("BT TX START Fails!\n");
+}
+int cmd_bt_tx_stop(char* args[], int num_args)
+{
+	int ret = zt_mp_btcore_bt_tx_stop(g_handle);
+	if (ret == 0)
+		printf("BT TX STOP SUCCESS!\n");
+	else
+		printf("BT TX STOP Fails!\n");
+}
+int cmd_bt_rx_start(char* args[], int num_args)
+{
+	int ret = zt_mp_btcore_bt_rx_start(g_handle);
+	if (ret == 0)
+		printf("BT RX START SUCCESS!\n");
+	else
+		printf("BT RX START Fails!\n");
+
+}
+int cmd_bt_rx_stop(char* args[], int num_args)
+{
+	uint32_t rx_count;
+
+	int ret = zt_mp_btcore_bt_rx_stop(g_handle, &rx_count);
+	if (ret == 0)
+	{
+		printf("bt rx total count === %d\n", rx_count);
+		printf("BT RX STOP SUCCESS!\n");
+	}
+	else
+		printf("BT RX STOP Fails!\n");
+
+}
+
+//PARAM
+int cmd_bt_set_channel(char* args[], int num_args)
+{
+	if (num_args != 1) {
+		printf("format fails\n");
+		return -1;
+	}
+
+	char* endptr;
+	uint8_t ch = strtol(args[0], &endptr, 10);
+
+	printf("channel = %d\n", ch);
+
+	int ret = zt_mp_btcore_set_channel(g_handle, ch);
+	if (ret == 0)
+		printf("BT SET Channel SUCCESS!\n");
+	else
+		printf("BT SET Channel Fails!\n");
+
+}
+int cmd_bt_set_packet_type(char* args[], int num_args)
+{
+	if (num_args != 1) {
+		printf("format fails\n");
+		return -1;
+	}
+
+	char* endptr;
+	uint8_t type = strtol(args[0], &endptr, 10);
+
+	printf("packet_type = %d\n", type);
+
+	int ret = zt_mp_btcore_set_packet_type(g_handle, type);
+	if (ret == 0)
+		printf("BT SET TYPE SUCCESS!\n");
+	else
+		printf("BT SET TYPE Fails!\n");
+
+}
+int cmd_bt_set_payload_type(char* args[], int num_args)
+{
+	if (num_args != 1) {
+		printf("format fails\n");
+		return -1;
+	}
+
+	char* endptr;
+	uint8_t type = strtol(args[0], &endptr, 10);
+
+	printf("payload_type = %d\n", type);
+
+	int ret = zt_mp_btcore_set_payload_type(g_handle, type);
+	if (ret == 0)
+		printf("BT SET PYALOAD SUCCESS!\n");
+	else
+		printf("BT SET PYALOAD Fails!\n");
+
+}
+int cmd_bt_set_tx_packet_count(char* args[], int num_args)
+{
+	if (num_args != 1) {
+		printf("format fails\n");
+		return -1;
+	}
+
+	char* endptr;
+	uint16_t count = strtol(args[0], &endptr, 10);
+
+	printf("tx_packet_count = %d\n", count);
+
+	int ret = zt_mp_btcore_set_tx_packet_count(g_handle, count);
+	if (ret == 0)
+		printf("BT SET PACKET COUNT SUCCESS!\n");
+	else
+		printf("BT SET PACKET COUNT Fails!\n");
+
+}
+int cmd_bt_set_whiten_coeff(char* args[], int num_args)
+{
+	if (num_args != 1) {
+		printf("format fails\n");
+		return -1;
+	}
+
+	char* endptr;
+	uint8_t coeff = strtol(args[0], &endptr, 16);
+
+	printf("whiten coeff = 0x%x\n", coeff);
+
+	int ret = zt_mp_btcore_set_whiten_coeff(g_handle, coeff);
+	if (ret == 0)
+		printf("BT SET COEFF SUCCESS!\n");
+	else
+		printf("BT SET COEFF Fails!\n");
+
+}
+int cmd_bt_set_tx_gain_index(char* args[], int num_args)
+{
+	if (num_args != 1) {
+		printf("format fails\n");
+		return -1;
+	}
+
+	char* endptr;
+	int8_t index = strtol(args[0], &endptr, 10);
+
+	printf("tx_gain_index = %d\n", index);
+
+	int ret = zt_mp_btcore_set_tx_gain_index(g_handle, index);
+	if (ret == 0)
+		printf("BT SET GAIN INDEX SUCCESS!\n");
+	else
+		printf("BT SET GAIN INDEX Fails!\n");
+
+}
+int cmd_bt_set_address(char* args[], int num_args)
+{
+	if (num_args != 1) {
+		printf("format fails\n");
+		return -1;
+	}
+
+	char* endptr;
+	uint64_t addr = strtoull(args[0], &endptr, 16);
+
+	printf("bt_address = 0x%llx\n", addr);
+
+	int ret = zt_mp_btcore_set_address(g_handle, addr);
+	if (ret == 0)
+		printf("BT SET HIT ADDRESS SUCCESS!\n");
+	else
+		printf("BT SET HIT ADDRESS Fails!\n");
+
+}
+int cmd_bt_set_rate(char* args[], int num_args)
+{
+	if (num_args != 1) {
+		printf("format fails\n");
+		return -1;
+	}
+
+	char* endptr;
+	uint8_t rate = strtol(args[0], &endptr, 10);
+
+	printf("rate = %d\n", rate);
+
+	int ret = zt_mp_btcore_set_rate(g_handle, rate);
+	if (ret == 0)
+		printf("BT SET RATE SUCCESS!\n");
+	else
+		printf("BT SET RATE Fails!\n");
+
+}
