@@ -542,6 +542,7 @@ int cmd_func_test(char* args[], int num_args)
 	printf("TEMPERATURE = %d\n", value);
 	*/
 
+	/*
 	int ret;
 	int len = 2;
 	uint8_t buf[10] = { 0 };
@@ -553,6 +554,8 @@ int cmd_func_test(char* args[], int num_args)
 	ret = zt_mp_efuse_logic_write(g_handle, 0x00, buf, 2);
 	//ret = zt_mp_efuse_logic_read(g_handle, 0xd0, buf, 6);
 	printf("write CHIP_ID: %02X %02X (%d)\n", buf[0], buf[1], ret);
+	*/
+
 	return 0;
 }
 
@@ -888,5 +891,21 @@ int cmd_bt_set_rate(char* args[], int num_args)
 		printf("BT SET RATE SUCCESS!\n");
 	else
 		printf("BT SET RATE Fails!\n");
+
+}
+
+int cmd_write_chip_id(char* args[], int num_args)
+{
+	int ret;
+	int len = 2;
+	uint8_t buf[10] = { 0 };
+
+	buf[0] = 0x11;
+	buf[1] = 0x96;
+
+
+	ret = zt_mp_efuse_logic_write(g_handle, 0x00, buf, 2);
+	printf("write CHIP_ID: %02X %02X (%d)\n", buf[0], buf[1], ret);
+	return 0;
 
 }

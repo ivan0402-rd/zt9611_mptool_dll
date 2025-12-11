@@ -201,6 +201,10 @@ void process_command(char* input_line) {
 	{
 		cmd_bt_set_rate(args, num_args);
 	}
+	else if (strcmp(command, "chip_id") == 0)
+	{
+		cmd_write_chip_id(args, num_args);
+	}
 
 	else {
 		printf("未知指令：'%s'。輸入 'help' 查看可用指令。\n", command);
