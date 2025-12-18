@@ -20,11 +20,11 @@ static struct efuse_code_mapping zt9611_efuse_map[] = {
 	{ "pid"			, 0x00, 0},
 	{ "manu"		, 0x00, 0},
 	{ "prod"		, 0x00, 0},
-	{ "freqcal"		, 0xdc, 2},	//xtal
-	{ "tempcal"		, 0xe1, 1},	//temperature cal
+	{ "freqcal"		, 0xe1, 2},	//xtal
+	{ "tempcal"		, 0xe6, 1},	//temperature cal
 	{ "thermal"		, 0x00, 0},
 	{ "channelplan"	, 0x00, 0},
-	{ "powercal"	, 0xd8, 4},	//power cal
+	{ "powercal"	, 0xd8, 9},	//power cal
 	{ "vcm"			, 0x00, 0},
 	{ "bt_mac"		, 0x00, 0},
 };
@@ -86,13 +86,13 @@ static uint32_t mapping_lpf_addr[] =
 static uint32_t mapping_lpf_value[] =
 {
 	0x13,	//+6dB
-	0x12,	//+6dB
-	0x11,	//+6dB
-	0x10,	//+6dB
-	0x15,	//+6dB
-	0x16,	//+6dB
-	0x17,	//+6dB
-	0x14	//+6dB
+	0x12,	//+4dB
+	0x11,	//+2dB
+	0x10,	//+0dB
+	0x15,	//-2dB
+	0x16,	//-4dB
+	0x17,	//-6dB
+	0x14	//-8dB
 };
 
 static uint32_t get_lpf_addr_idx(uint8_t rate_idx)
@@ -260,8 +260,41 @@ int native_9611_efuse_set(struct hif_node_st* hif_node, uint8_t sub_cmd, uint8_t
 	if (zt9611_efuse_map[sub_cmd].logic_len != len)
 		return -3;
 
-	ret = zt_mp_efuse_logic_write(hif_node, zt9611_efuse_map[sub_cmd].logic_addr, buffer, len);
+	if (sub_cmd == 5)		//FREQ
+	{
+		uint8_t temp_buf[4] = { 0 };
+		ret = zt_mp_efuse_logic_read(hif_node, 0xe0, &temp_buf[0], 1);
+		printf("0xE0 value = 0x%x, ret = %d\n", temp_buf[0], ret);
+		ret = zt_mp_efuse_logic_read(hif_node, 0xe3, &temp_buf[3], 1);
+		printf("0xE3 value = 0x%x, ret = %d\n", temp_buf[3], ret);
+		
+		memcpy(temp_buf + 1, buffer, 2);
 
+		ret = zt_mp_efuse_logic_write(hif_node, 0xe0, temp_buf, 4);
+		
+	}
+	else if (sub_cmd == 6)	//TempCal
+	{
+		uint8_t temp_buf[2] = { 0 };
+		ret = zt_mp_efuse_logic_read(hif_node, 0xe7, &temp_buf[1], 1);
+
+		memcpy(temp_buf, buffer, 1);
+
+		ret = zt_mp_efuse_logic_write(hif_node, 0xe6, temp_buf, 2);
+	}
+	else if(sub_cmd == 9)	//PowerCal
+	{
+		uint8_t temp_buf[10] = { 0 };
+		ret = zt_mp_efuse_logic_read(hif_node, 0xe1, &temp_buf[9], 1);
+
+		memcpy(temp_buf , buffer, 9);
+
+		ret = zt_mp_efuse_logic_write(hif_node, 0xd8, temp_buf, 10);
+	}
+	else
+	{
+		ret = zt_mp_efuse_logic_write(hif_node, zt9611_efuse_map[sub_cmd].logic_addr, buffer, len);
+	}
 	return ret;
 }
 
