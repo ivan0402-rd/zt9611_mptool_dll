@@ -145,7 +145,8 @@ struct hif_node_st {
 
 	/* sideroad msg handle info */
 #define HIF_BULK_MSG_BUF_SIZE        1024
-#define HIF_BULK_MSG_TIMEOUT         10000
+//#define HIF_BULK_MSG_TIMEOUT         10000
+#define HIF_BULK_MSG_TIMEOUT         5000
 #define HIF_BULK_FW_FINISH_TIMEOUT   10000
     HANDLE  cmd_mutex;
 	HANDLE  h_event_fw;

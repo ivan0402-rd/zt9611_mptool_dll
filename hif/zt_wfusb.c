@@ -151,7 +151,7 @@ static void zt9611_usb_read_cb(struct hif_node_st *hif_node, struct libusb_trans
         ZT_STATISTICS_INC(hif_node->recv_cmd_cnt);
         rwnx_rx_cmd_msg(hif_node, transfer->buffer, actual_length);
         // 2 seconds timeout
-        zt_hif_msg_ack_wait(hif_node, 5);
+        zt_hif_msg_ack_wait(hif_node, 2);
         break;
     case ZTOP_PKT_TYPE_FW:
         r = zt9611_check_rcv_fw_rsp(transfer->buffer, actual_length);
