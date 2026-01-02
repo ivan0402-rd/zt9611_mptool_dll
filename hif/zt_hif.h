@@ -79,6 +79,7 @@ struct hif_node_ops {
 	int (*hif_wf_data_write)(struct hif_node_st *node, unsigned int addr, char *data, int datalen);
 	int (*hif_init)(struct hif_node_st *node);
 	int (*hif_exit)(struct hif_node_st *node);
+	int (*hif_wf_async_write)(struct hif_node_st* node, unsigned int addr, char* data, int datalen);
 };
 
 #define PRODUCT_DOWNLOAD_FW_BYPASS        (1U << 0)
@@ -145,8 +146,7 @@ struct hif_node_st {
 
 	/* sideroad msg handle info */
 #define HIF_BULK_MSG_BUF_SIZE        1024
-//#define HIF_BULK_MSG_TIMEOUT         10000
-#define HIF_BULK_MSG_TIMEOUT         5000
+#define HIF_BULK_MSG_TIMEOUT         12000
 #define HIF_BULK_FW_FINISH_TIMEOUT   10000
     HANDLE  cmd_mutex;
 	HANDLE  h_event_fw;

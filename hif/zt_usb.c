@@ -247,6 +247,7 @@ struct hif_node_ops zt_usb_node_ops = {
 	.hif_wf_data_write          = zt_wfusb_write,
 	.hif_init                   = __zt_usb_init,
 	.hif_exit                   = __zt_usb_exit,
+	.hif_wf_async_write 		= zt_wfusb_async_write,
 };
 
 struct hif_node_ops *_zt_usb_node_ops_get(void)

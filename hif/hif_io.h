@@ -42,5 +42,6 @@ int zt_hif_cmd_write_normal(struct hif_node_st *hif_node, uint8_t need_ack, uint
 int zt_hif_wait_fw_finish(struct hif_node_st *hif_node);
 void rwnx_rx_cmd_msg(struct hif_node_st *hif_node, uint8_t *buf, uint32_t len);
 int hif_cmd_recv_handler(struct hif_node_st *hif_node, uint8_t *buffer, uint32_t len);
-
+int zt_hif_io_write_data_async(void* hif_info, uint8_t* buff, uint32_t buff_len, uint8_t addr,
+							   int (*tx_callback_func)(void* param1, void* param2), void* param1, void* param2);
 #endif // __HIF_IO_H__

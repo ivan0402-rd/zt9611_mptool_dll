@@ -16,7 +16,8 @@
 //#define ZT_MP_DLL_VERSION     "V1.4.0"  // ZT9611 mp tool
 //#define ZT_MP_DLL_VERSION     "V1.4.1"  // support BT/BLE function
 //#define ZT_MP_DLL_VERSION     "V1.4.2"  // modify efuse_set/efsue_get for new listv200 efuse content pinmux.xlsx at 12/17
-#define ZT_MP_DLL_VERSION     "V1.4.3"  // tuning timeout parameter 
+//#define ZT_MP_DLL_VERSION     "V1.4.3"  // tuning timeout parameter 
+#define ZT_MP_DLL_VERSION     "V1.4.4"  // add USB ASYNC WRITE function, to fix zt9611 mp api occur timeout when msg_cmd be blocked sometime  
 #define simple_strtol strtol
 #define scnprintf(buf, size, ...) _snprintf_s((buf), (size), _TRUNCATE, __VA_ARGS__)
 #define ztop_sscanf sscanf

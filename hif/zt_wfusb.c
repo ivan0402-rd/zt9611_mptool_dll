@@ -234,6 +234,58 @@ int zt_wfusb_write(struct hif_node_st *hif_node, unsigned int addr, char *data, 
 
     return 0;
 }
+//ASNYC
+static void zt_wfusb_async_write_callback(struct libusb_transfer* transfer)
+{
+    // 這裡可以檢查傳輸狀態
+    if (transfer->status != LIBUSB_TRANSFER_COMPLETED) {
+        ztop_log_err("Transfer failed: %d", transfer->status);
+    }
+
+    //ztop_log_err("Write Complete!!!\n");
+    // 重要：傳輸完成後，通常需要在此釋放 transfer 結構或是重複使用
+    // 如果是動態分配的，記得 free
+    libusb_free_transfer(transfer);
+}
+
+int zt_wfusb_async_write(struct hif_node_st* hif_node, unsigned int addr, char* data, int datalen)
+{
+    struct hif_usb_mngt* usb_mngt = &hif_node->u.usb;
+    struct hif_wf_intf* wf_intfs = &usb_mngt->wf_intfs;
+    struct libusb_transfer* transfer;
+    int r;
+
+    // 1. 配置非同步傳輸結構 (0 代表沒有額外的 iso 封包)
+    transfer = libusb_alloc_transfer(0);
+    if (!transfer) {
+        return -1;
+    }
+
+    // 2. 填充 Bulk 傳輸參數
+    libusb_fill_bulk_transfer(
+        transfer,
+        usb_mngt->libusb_device,        // 設備控制句柄
+        wf_intfs->pipe_endp_out[addr],  // 端點地址
+        (unsigned char*)data,          // 資料緩衝區
+        datalen,                        // 資料長度
+        zt_wfusb_async_write_callback,        // 回呼函式
+        hif_node,                       // 使用者自定義資料 (user_data)
+        HIF_BULK_MSG_TIMEOUT            // 超時
+    );
+
+    // [選用] 設定傳輸屬性，例如自動釋放緩衝區 (若有需要)
+    // transfer->flags = LIBUSB_TRANSFER_FREE_BUFFER;
+
+    // 3. 提交傳輸
+    r = libusb_submit_transfer(transfer);
+    if (r != LIBUSB_SUCCESS) {
+        // 提交失敗，釋放資源
+        libusb_free_transfer(transfer);
+        return -1;
+    }
+
+    return 0; // 提交成功，不代表傳輸已完成，僅代表已排入排隊
+}
 
 int zt_wfusb_intf_parse(struct hif_wf_intf *wf_intfs, const struct libusb_interface_descriptor *interface_desc)
 {

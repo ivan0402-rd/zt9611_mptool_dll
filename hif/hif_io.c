@@ -40,6 +40,14 @@ int zt_hif_io_write_data(void *hif_info, uint8_t *buff, uint32_t buff_len, uint8
    return hif_node->ops->hif_wf_data_write(hif_node, addr, (char *)buff, buff_len);
 }
 
+int zt_hif_io_write_data_async(void* hif_info, uint8_t* buff, uint32_t buff_len, uint8_t addr,
+	int (*tx_callback_func)(void* param1, void* param2), void* param1, void* param2)
+{
+   struct hif_node_st* hif_node = hif_info;
+   
+   return hif_node->ops->hif_wf_async_write(hif_node, addr, (char*)buff, buff_len);
+}
+
 int zt_hif_boot_write(struct hif_node_st *hif_node, uint8_t send_cmd, uint8_t recv_cmd, uint8_t *send_buf, uint16_t send_len, uint8_t *recv_buf, uint16_t recv_len)
 {
 	uint16_t snd_pktLen = 0;
@@ -177,10 +185,21 @@ static inline int __hif_cmd_write(struct hif_node_st *hif_node, uint8_t need_ack
 	zt_hif_bulk_cmd_init(hif_node);
 
     // print_hex_dump("send_DATA", hif_node->cmd_snd_buffer, snd_pktLen);
-	if (zt_hif_io_write_data(hif_node, (uint8_t *)hif_node->cmd_snd_buffer, snd_pktLen, CMD_QUEUE_INX, NULL, NULL, NULL) < 0) {
-		ztop_log_err("bulk access can't send data, cmd=0x%04X", cmd);
-		ret = -1;
-		goto hif_cmd_write_exit;
+	if (need_ack == 1)
+	{
+		if (zt_hif_io_write_data_async(hif_node, (uint8_t*)hif_node->cmd_snd_buffer, snd_pktLen, CMD_QUEUE_INX, NULL, NULL, NULL) < 0) {
+			ztop_log_err("bulk access can't send data, cmd=0x%04X", cmd);
+			ret = -1;
+			goto hif_cmd_write_exit;
+		}
+	}
+	else
+	{
+		if (zt_hif_io_write_data(hif_node, (uint8_t*)hif_node->cmd_snd_buffer, snd_pktLen, CMD_QUEUE_INX, NULL, NULL, NULL) < 0) {
+			ztop_log_err("bulk access can't send data, cmd=0x%04X", cmd);
+			ret = -1;
+			goto hif_cmd_write_exit;
+		}
 	}
 
 	ZT_STATISTICS_INC(hif_node->send_totol_cnt);

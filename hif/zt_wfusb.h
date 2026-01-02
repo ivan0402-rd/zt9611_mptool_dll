@@ -30,4 +30,5 @@ int zt_wfusb_write(struct hif_node_st *hif_node, unsigned int addr, char *data, 
 int zt_wfusb_intf_parse(struct hif_wf_intf *wf_intfs, const struct libusb_interface_descriptor *interface_desc);
 int zt_wfusb_init(struct hif_wf_intf *wf_intfs);
 void zt_wfusb_deinit(struct hif_wf_intf *wf_intfs);
+int zt_wfusb_async_write(struct hif_node_st* hif_node, unsigned int addr, char* data, int datalen);
 #endif

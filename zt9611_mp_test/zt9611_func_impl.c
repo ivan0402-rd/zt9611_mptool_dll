@@ -33,6 +33,7 @@ static void* g_handle = NULL;
 int cmd_load_bin(char* args[], int num_args)
 {
 	printf("===DLL VERSION: %s===\n", zt_mp_dll_version());
+	DWORD64 startTime = GetTickCount64();
 
 #if 1
 	if (num_args == 0)
@@ -50,6 +51,10 @@ int cmd_load_bin(char* args[], int num_args)
 	g_handle = zt_mp_usb_open(VID_USB_ZTOP, PID_USB_9612, "zt9612_fw_292.bin");
 #endif
 
+	DWORD64 endTime = GetTickCount64();
+	DWORD64 duration = endTime - startTime;
+
+	printf("===========SPEND %lld ms ==============\n\n", duration);
 
 	Sleep(500);
 
@@ -248,7 +253,7 @@ int cmd_wifi_rx_test(char* args[], int num_args)
 {
 
 	int nAntenna = 1;
-	int chan_idx = 6;
+	int chan_idx = 13;
 	int bw_idx = 0;
 
 	int ret;
@@ -268,7 +273,7 @@ int cmd_wifi_rx_test(char* args[], int num_args)
 		return -1;
 	}
 
-	Sleep(500);
+	//Sleep(500);
 
 	for (int i = 0; i < num_parts && i < 10; i++) {
 		params.params[i].str = (char*)cmd_parts[i];
@@ -286,19 +291,20 @@ int cmd_wifi_rx_test(char* args[], int num_args)
 	}
 
 
-	Sleep(1000);
+	//Sleep(1000);
 	printf("<<< Reset Count >>>\n");
 	zt_mp_trx_hard_stat_reset(g_handle);
 
-	for (int i=0;i<10;i++)
+	for (int i=0;i<1000;i++)
 	{
 		//zt_mp_trx_hard_stat_reset(g_handle);
-		Sleep(3000);
+		Sleep(1000);
 
 		struct trx_hw_stat rx_hw_stat = { 0 };
 		if (zt_mp_trx_hard_stat_get(g_handle, &rx_hw_stat))
 		{
-			printf("get count fail\n");
+			printf("\n\nget count fail!!!!!!!\n\n\n");
+			break;
 		}
 
 		printf("\n======== %d ========\n", i+1);
@@ -308,13 +314,13 @@ int cmd_wifi_rx_test(char* args[], int num_args)
 		printf("  phy err count: %u\n", rx_hw_stat.phy_rx_err_count);
 
 		printf("\n");
-
+/*
 		uint32_t value = 0;
 		ret = zt_wf_hw_read_reg_exp(g_handle, 0x28c60080, &value, 4); //phy ok
 		printf("  0x28c60080 = 0x%08X\n", value);
 		ret = zt_wf_hw_read_reg_exp(g_handle, 0x28c60084, &value, 4); //phy err
 		printf("  0x28c60084 = 0x%08X\n", value);
-
+*/
 
 		//printf("\n\n\n\n");
 		//ret = zt_wf_hw_read_reg_exp(g_handle, 0x00000000, &value, 4); //phy err

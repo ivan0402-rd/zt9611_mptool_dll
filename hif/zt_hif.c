@@ -219,8 +219,10 @@ int zt_hif_dev_init(struct hif_node_st *hif_node)
 	**/
 	zt_msg_sys_reset(hif_node);
     /* start lmac fw */
+    Sleep(100);
 	zt_msg_sys_start(hif_node, 300);
-	zt_msg_sys_set_idle(hif_node, 0);
+    Sleep(100);
+    zt_msg_sys_set_idle(hif_node, 0);
 
 //	/**
 //	** Step4, �������������Է�������
